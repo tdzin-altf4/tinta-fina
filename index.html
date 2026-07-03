@@ -33,6 +33,41 @@
 
   /* HERO — full-bleed photo with poster typography */
   .hero{position:relative; height:80vh; min-height:520px; overflow:hidden; border-bottom:4px solid var(--red);}
+
+  /* Máquina de tatuagem vibrando — buzz contínuo */
+  .tattoo-machine{
+    position:absolute; top:26px; right:6vw; width:110px; height:110px; z-index:3; opacity:0.92;
+  }
+  .tattoo-machine svg{width:100%; height:100%;}
+  .machine-body{ animation:machine-buzz 0.12s linear infinite; transform-origin:center; }
+  .machine-needle{ animation:needle-jab 0.12s linear infinite; }
+  @keyframes machine-buzz{
+    0%{ transform:translate(0,0) rotate(0deg); }
+    25%{ transform:translate(0.6px,-0.4px) rotate(0.6deg); }
+    50%{ transform:translate(-0.5px,0.5px) rotate(-0.5deg); }
+    75%{ transform:translate(0.4px,0.4px) rotate(0.4deg); }
+    100%{ transform:translate(0,0) rotate(0deg); }
+  }
+  @keyframes needle-jab{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(3px); }
+  }
+
+  /* Reveal suave ao rolar (sem blur) */
+  .reveal{
+    opacity:0; transform:translateY(26px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .machine-body, .machine-needle{ animation:none; }
+    .reveal{ opacity:1 !important; transform:none !important; transition:none; }
+  }
+
+  @media(max-width:900px){
+    .tattoo-machine{ width:76px; height:76px; top:16px; right:5vw; }
+  }
   .hero img{width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(100%) contrast(1.15) brightness(0.55);}
   .hero-content{position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:0 6vw 60px;}
   .eyebrow{font-size:12.5px; letter-spacing:3px; text-transform:uppercase; color:var(--red); font-weight:700; margin-bottom:20px;}
@@ -135,6 +170,17 @@
 </nav>
 
 <header class="hero">
+  <div class="tattoo-machine">
+    <svg viewBox="0 0 100 100">
+      <g class="machine-body">
+        <rect x="30" y="12" width="20" height="56" rx="5" fill="var(--red)" transform="rotate(18 40 40)"/>
+        <circle cx="40" cy="24" r="9" fill="var(--paper)" opacity="0.2" transform="rotate(18 40 40)"/>
+      </g>
+      <g class="machine-needle">
+        <line x1="48" y1="66" x2="54" y2="90" stroke="var(--paper)" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
   <img src="https://images.pexels.com/photos/19312615/pexels-photo-19312615.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Tatuador trabalhando em desenho detalhado">
   <div class="hero-content wrap" style="padding-left:0; padding-right:0;">
     <div class="eyebrow">Fine line, blackwork & autoral</div>
@@ -156,12 +202,12 @@
     <p>Uma amostra dos últimos meses — fine line, blackwork e autorais.</p>
   </div>
   <div class="flash-wall">
-    <div class="flash-item"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/325152/pexels-photo-325152.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuagem blackwork no braço"></div><div class="cap">BLACKWORK · BRAÇO</div></div>
-    <div class="flash-item"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/6593513/pexels-photo-6593513.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuagem recente em cicatrização"></div><div class="cap">FINE LINE · ANTEBRAÇO</div></div>
-    <div class="flash-item"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/3214681/pexels-photo-3214681.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuagem floral com serpente"></div><div class="cap">AUTORAL · FLORAL</div></div>
-    <div class="flash-item"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/2928342/pexels-photo-2928342.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Sessão de tatuagem em andamento"></div><div class="cap">SESSÃO · EM PROGRESSO</div></div>
-    <div class="flash-item"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/28991534/pexels-photo-28991534.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Detalhe de tatuagem autoral"></div><div class="cap">AUTORAL · DETALHE</div></div>
-    <div class="flash-item"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/7005667/pexels-photo-7005667.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuador finalizando trabalho"></div><div class="cap">FINALIZAÇÃO</div></div>
+    <div class="flash-item reveal"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/325152/pexels-photo-325152.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuagem blackwork no braço"></div><div class="cap">BLACKWORK · BRAÇO</div></div>
+    <div class="flash-item reveal" style="transition-delay:.05s"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/6593513/pexels-photo-6593513.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuagem recente em cicatrização"></div><div class="cap">FINE LINE · ANTEBRAÇO</div></div>
+    <div class="flash-item reveal" style="transition-delay:.1s"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/3214681/pexels-photo-3214681.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuagem floral com serpente"></div><div class="cap">AUTORAL · FLORAL</div></div>
+    <div class="flash-item reveal"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/2928342/pexels-photo-2928342.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Sessão de tatuagem em andamento"></div><div class="cap">SESSÃO · EM PROGRESSO</div></div>
+    <div class="flash-item reveal" style="transition-delay:.05s"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/28991534/pexels-photo-28991534.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Detalhe de tatuagem autoral"></div><div class="cap">AUTORAL · DETALHE</div></div>
+    <div class="flash-item reveal" style="transition-delay:.1s"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/7005667/pexels-photo-7005667.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuador finalizando trabalho"></div><div class="cap">FINALIZAÇÃO</div></div>
   </div>
 </section>
 
@@ -174,16 +220,16 @@
       </div>
     </div>
     <div class="care-list">
-      <div class="care-item"><div class="num mono">01</div><h3>Primeiras 24h</h3><p>Mantenha o filme de proteção, sem molhar direto ou expor ao sol.</p></div>
-      <div class="care-item"><div class="num mono">02</div><h3>Higiene diária</h3><p>Lave com sabão neutro, seque com toques leves, sem esfregar.</p></div>
-      <div class="care-item"><div class="num mono">03</div><h3>Hidratação</h3><p>Pomada específica 2x ao dia até a pele parar de descamar.</p></div>
+      <div class="care-item reveal"><div class="num mono">01</div><h3>Primeiras 24h</h3><p>Mantenha o filme de proteção, sem molhar direto ou expor ao sol.</p></div>
+      <div class="care-item reveal" style="transition-delay:.08s"><div class="num mono">02</div><h3>Higiene diária</h3><p>Lave com sabão neutro, seque com toques leves, sem esfregar.</p></div>
+      <div class="care-item reveal" style="transition-delay:.16s"><div class="num mono">03</div><h3>Hidratação</h3><p>Pomada específica 2x ao dia até a pele parar de descamar.</p></div>
     </div>
   </div>
 </section>
 
 <div class="band">
   <div class="wrap">
-    <blockquote>"Tatuagem boa não se apressa no desenho nem na cicatrização."</blockquote>
+    <blockquote class="reveal">"Tatuagem boa não se apressa no desenho nem na cicatrização."</blockquote>
     <cite>— Renan Duarte, tatuador responsável</cite>
   </div>
 </div>
@@ -193,7 +239,7 @@
     <div class="tag">Reserve sua sessão</div>
     <h2 style="margin:0 auto;">Consulta antes da agulha</h2>
   </div>
-  <div class="booking-ticket">
+  <div class="booking-ticket reveal">
     <div class="ticket-main">
       <h3>Consulta de projeto</h3>
       <p>30 minutos para alinhar referência, tamanho e posicionamento antes de fechar a data da sessão.</p>
@@ -234,6 +280,24 @@
   navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => navLinks.classList.remove('open'));
   });
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Elementos aparecem suavemente ao entrar na tela
+  const revealTargets = document.querySelectorAll('.reveal');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealTargets.forEach(el => el.classList.add('in-view'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealTargets.forEach(el => revealObserver.observe(el));
+  }
 </script>
 
 </body>
