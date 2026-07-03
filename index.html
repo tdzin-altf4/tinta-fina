@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tinta Fina — Estúdio de Tatuagem</title>
+<meta name="description" content="Tinta Fina — estúdio de tatuagem especializado em fine line, blackwork e trabalhos autorais.">
+<style>
+  :root{
+    --black:#0F0E0D;
+    --black-2:#1A1816;
+    --paper:#F2EEE6;
+    --red:#B31F2E;
+    --red-deep:#7F1520;
+    --gray:#8C877D;
+    --line:#332F2A;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--black); color:var(--paper); font-family:'Arial Narrow','Helvetica Neue',Arial,sans-serif; line-height:1.55;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1140px; margin:0 auto; padding:0 36px;}
+  .mono{font-family:'Courier New',monospace;}
+
+  nav{position:sticky; top:0; z-index:50; background:rgba(15,14,13,0.95); border-bottom:1px solid var(--line);}
+  .nav-row{display:flex; justify-content:space-between; align-items:center; padding:20px 36px;}
+  .brand{font-size:19px; font-weight:900; letter-spacing:2px; text-transform:uppercase; display:flex; align-items:center; gap:10px;}
+  .brand .drop{width:10px; height:14px; border-radius:50% 50% 50% 0; background:var(--red); transform:rotate(45deg);}
+  .nav-links{display:flex; gap:0;}
+  .nav-links a{font-size:12px; letter-spacing:1.5px; text-transform:uppercase; padding:0 20px; font-weight:700; border-left:1px solid var(--line); color:var(--gray);}
+  .nav-links a:hover{color:var(--red);}
+  .menu-toggle{display:none; background:none; border:none; font-size:22px; color:var(--paper); cursor:pointer;}
+
+  /* HERO — full-bleed photo with poster typography */
+  .hero{position:relative; height:80vh; min-height:520px; overflow:hidden; border-bottom:4px solid var(--red);}
+  .hero img{width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(100%) contrast(1.15) brightness(0.55);}
+  .hero-content{position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:0 6vw 60px;}
+  .eyebrow{font-size:12.5px; letter-spacing:3px; text-transform:uppercase; color:var(--red); font-weight:700; margin-bottom:20px;}
+  h1{font-size:clamp(2.6rem,7vw,5rem); font-weight:900; line-height:0.95; letter-spacing:-1.5px; text-transform:uppercase; margin-bottom:24px; max-width:800px;}
+  h1 span{color:var(--red);}
+  .hero-content p{max-width:460px; color:#D8D3C8; font-size:15.5px; margin-bottom:30px;}
+  .cta-row{display:flex; gap:16px;}
+  .btn{font-size:12px; letter-spacing:1.2px; text-transform:uppercase; font-weight:700; padding:15px 28px; display:inline-block; transition:all .2s ease;}
+  .btn-solid{background:var(--red); color:var(--paper);}
+  .btn-solid:hover{background:var(--red-deep);}
+  .btn-line{border:2px solid var(--paper); color:var(--paper);}
+  .btn-line:hover{background:var(--paper); color:var(--black);}
+
+  section{padding:80px 0;}
+  .section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:52px; gap:24px; flex-wrap:wrap;}
+  .section-head .tag{font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--red); font-weight:700; margin-bottom:12px;}
+  h2{font-size:32px; font-weight:900; text-transform:uppercase; letter-spacing:-0.5px; max-width:520px;}
+  .section-head p{max-width:320px; color:var(--gray); font-size:14px;}
+
+  /* PORTFOLIO — pinned flash sheet wall */
+  .flash-wall{display:grid; grid-template-columns:repeat(3,1fr); gap:50px 36px; padding-top:10px;}
+  .flash-item{position:relative; background:var(--paper); padding:14px 14px 40px; box-shadow:0 15px 30px rgba(0,0,0,0.4);}
+  .flash-item:nth-child(3n+1){transform:rotate(-3deg);}
+  .flash-item:nth-child(3n+2){transform:rotate(2deg);}
+  .flash-item:nth-child(3n){transform:rotate(-1.5deg);}
+  .flash-item:hover{transform:rotate(0deg) scale(1.03); transition:transform .25s ease; z-index:2;}
+  .flash-item .tape{
+    position:absolute; top:-10px; left:50%; width:60px; height:22px; transform:translateX(-50%) rotate(-2deg);
+    background:rgba(242,238,230,0.55); border:1px solid rgba(0,0,0,0.08);
+  }
+  .flash-photo{aspect-ratio:1/1; overflow:hidden;}
+  .flash-photo img{width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(20%);}
+  .flash-item .cap{position:absolute; bottom:12px; left:14px; right:14px; color:var(--black); font-family:'Courier New',monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:0.5px;}
+
+  /* CUIDADOS — simple checklist */
+  .care{background:var(--black-2);}
+  .care-list{display:grid; grid-template-columns:repeat(3,1fr); gap:36px;}
+  .care-item .num{font-family:'Courier New',monospace; font-size:13px; color:var(--red); margin-bottom:14px;}
+  .care-item h3{font-size:17px; font-weight:700; margin-bottom:10px;}
+  .care-item p{font-size:13.5px; color:var(--gray);}
+
+  /* BAND quote */
+  .band{padding:100px 0; text-align:center; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .band blockquote{font-size:28px; font-weight:900; line-height:1.35; max-width:720px; margin:0 auto; text-transform:uppercase; letter-spacing:-0.5px;}
+  .band cite{display:block; margin-top:22px; font-size:13px; color:var(--gray); text-transform:none; font-weight:400;}
+
+  /* AGENDAMENTO — stamped ticket */
+  .booking-ticket{
+    max-width:640px; margin:0 auto; display:grid; grid-template-columns:1fr auto;
+    background:var(--black-2); border:2px solid var(--red);
+  }
+  .ticket-main{padding:34px 30px;}
+  .ticket-main h3{font-size:22px; font-weight:900; text-transform:uppercase; margin-bottom:10px;}
+  .ticket-main p{color:var(--gray); font-size:14px; max-width:340px;}
+  .ticket-stub{border-left:2px dashed var(--red); padding:34px 28px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:14px;}
+  .ticket-stub .stamp{font-family:'Courier New',monospace; font-size:12px; color:var(--red); border:2px solid var(--red); padding:8px 14px; transform:rotate(-8deg); letter-spacing:1px;}
+
+  .contact-inner{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;}
+  .contact-info div{padding:16px 0; border-bottom:1px solid var(--line); font-size:14.5px;}
+  .contact-info span{display:block; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--gray); margin-bottom:5px; font-weight:700;}
+
+  footer{border-top:3px solid var(--red); padding:32px 0;}
+  .foot-row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; font-size:12px; color:var(--gray); font-family:'Courier New',monospace;}
+
+  @media(max-width:900px){
+    .nav-links{
+      display:none; position:fixed; top:64px; left:0; right:0; z-index:60;
+      flex-direction:column; align-items:center; gap:20px;
+      background:var(--black); border-bottom:1px solid var(--line); padding:26px 0;
+    }
+    .nav-links.open{display:flex;}
+    .nav-links a{border-left:none;}
+    .menu-toggle{display:block;}
+    .flash-wall{grid-template-columns:1fr 1fr; gap:40px 24px;}
+    .care-list{grid-template-columns:1fr;}
+    .band blockquote{font-size:22px;}
+    .booking-ticket{grid-template-columns:1fr;}
+    .ticket-stub{border-left:none; border-top:2px dashed var(--red);}
+    .contact-inner{grid-template-columns:1fr;}
+  }
+
+  @media(max-width:520px){
+    .flash-wall{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-row wrap" style="padding-left:0; padding-right:0;">
+    <div class="brand"><span class="drop"></span>Tinta Fina</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#portfolio">Portfólio</a>
+      <a href="#cuidados">Cuidados</a>
+      <a href="#agendar">Agendar</a>
+      <a href="#contato">Estúdio</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <img src="https://images.pexels.com/photos/19312615/pexels-photo-19312615.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Tatuador trabalhando em desenho detalhado">
+  <div class="hero-content wrap" style="padding-left:0; padding-right:0;">
+    <div class="eyebrow">Fine line, blackwork & autoral</div>
+    <h1>Traço fino,<br>decisão <span>definitiva</span>.</h1>
+    <p>Cada tatuagem começa num desenho autoral, ajustado com você antes da agulha tocar a pele. Sem flash genérico, sem pressa.</p>
+    <div class="cta-row">
+      <a href="#portfolio" class="btn btn-solid">Ver portfólio</a>
+      <a href="#agendar" class="btn btn-line">Agendar sessão</a>
+    </div>
+  </div>
+</header>
+
+<section id="portfolio" class="wrap">
+  <div class="section-head">
+    <div>
+      <div class="tag">Trabalhos recentes</div>
+      <h2>Direto do mural do estúdio</h2>
+    </div>
+    <p>Uma amostra dos últimos meses — fine line, blackwork e autorais.</p>
+  </div>
+  <div class="flash-wall">
+    <div class="flash-item"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/325152/pexels-photo-325152.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuagem blackwork no braço"></div><div class="cap">BLACKWORK · BRAÇO</div></div>
+    <div class="flash-item"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/6593513/pexels-photo-6593513.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuagem recente em cicatrização"></div><div class="cap">FINE LINE · ANTEBRAÇO</div></div>
+    <div class="flash-item"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/3214681/pexels-photo-3214681.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuagem floral com serpente"></div><div class="cap">AUTORAL · FLORAL</div></div>
+    <div class="flash-item"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/2928342/pexels-photo-2928342.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Sessão de tatuagem em andamento"></div><div class="cap">SESSÃO · EM PROGRESSO</div></div>
+    <div class="flash-item"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/28991534/pexels-photo-28991534.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Detalhe de tatuagem autoral"></div><div class="cap">AUTORAL · DETALHE</div></div>
+    <div class="flash-item"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/7005667/pexels-photo-7005667.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuador finalizando trabalho"></div><div class="cap">FINALIZAÇÃO</div></div>
+  </div>
+</section>
+
+<section id="cuidados" class="care">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="tag">Depois da sessão</div>
+        <h2>Cicatrização sem enrolação</h2>
+      </div>
+    </div>
+    <div class="care-list">
+      <div class="care-item"><div class="num mono">01</div><h3>Primeiras 24h</h3><p>Mantenha o filme de proteção, sem molhar direto ou expor ao sol.</p></div>
+      <div class="care-item"><div class="num mono">02</div><h3>Higiene diária</h3><p>Lave com sabão neutro, seque com toques leves, sem esfregar.</p></div>
+      <div class="care-item"><div class="num mono">03</div><h3>Hidratação</h3><p>Pomada específica 2x ao dia até a pele parar de descamar.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <blockquote>"Tatuagem boa não se apressa no desenho nem na cicatrização."</blockquote>
+    <cite>— Renan Duarte, tatuador responsável</cite>
+  </div>
+</div>
+
+<section id="agendar" class="wrap">
+  <div class="section-head" style="justify-content:center; text-align:center; display:block; margin-bottom:44px;">
+    <div class="tag">Reserve sua sessão</div>
+    <h2 style="margin:0 auto;">Consulta antes da agulha</h2>
+  </div>
+  <div class="booking-ticket">
+    <div class="ticket-main">
+      <h3>Consulta de projeto</h3>
+      <p>30 minutos para alinhar referência, tamanho e posicionamento antes de fechar a data da sessão.</p>
+    </div>
+    <div class="ticket-stub">
+      <div class="stamp">SEM CUSTO</div>
+      <a href="#contato" class="btn btn-solid">Agendar</a>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="wrap">
+  <div class="contact-inner">
+    <div>
+      <div class="tag" style="margin-bottom:14px;">Visite o estúdio</div>
+      <h2 style="margin-bottom:24px;">Aberto de terça a sábado</h2>
+      <a href="#" class="btn btn-solid">Chamar no WhatsApp</a>
+    </div>
+    <div class="contact-info">
+      <div><span>Endereço</span>Rua da Agulha, 88 — Centro</div>
+      <div><span>Horário</span>Terça a sábado, 12h às 20h</div>
+      <div><span>Telefone</span>(21) 98555-3311</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>© 2026 TINTA FINA — ESTÚDIO DE TATUAGEM</div>
+    <div>MAIORES DE 18 ANOS, SEMPRE COM CONSULTA</div>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+</script>
+
+</body>
+</html>
