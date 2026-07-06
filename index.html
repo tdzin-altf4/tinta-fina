@@ -5,6 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tinta Fina — Estúdio de Tatuagem</title>
 <meta name="description" content="Tinta Fina — estúdio de tatuagem especializado em fine line, blackwork e trabalhos autorais.">
+<link rel="canonical" href="https://tdzin-altf4.github.io/tinta-fina/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F0E0D'/%3E%3Cpath d='M22 6 12 16l2 2 10-10z' fill='%23F2EEE6'/%3E%3Cpath d='M12 16l-4 8 8-4z' fill='%23B31F2E'/%3E%3C/svg%3E">
+
+<meta property="og:title" content="Tinta Fina — Estúdio de Tatuagem">
+<meta property="og:description" content="Estúdio de tatuagem especializado em fine line, blackwork e trabalhos autorais.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tdzin-altf4.github.io/tinta-fina/">
+<meta property="og:image" content="https://images.pexels.com/photos/19312615/pexels-photo-19312615.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tinta Fina — Estúdio de Tatuagem">
+<meta name="twitter:description" content="Estúdio de tatuagem especializado em fine line, blackwork e trabalhos autorais.">
+<meta name="twitter:image" content="https://images.pexels.com/photos/19312615/pexels-photo-19312615.jpeg?auto=compress&cs=tinysrgb&w=1200">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Tinta Fina",
+  "description": "Estúdio de tatuagem especializado em fine line, blackwork e trabalhos autorais.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua da Agulha, 88 — Centro"
+  },
+  "telephone": "+5521985553311",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "12:00",
+    "closes": "20:00"
+  }
+}
+</script>
 <style>
   :root{
     --black:#0F0E0D;
@@ -19,8 +51,12 @@
   html{scroll-behavior:smooth;}
   body{background:var(--black); color:var(--paper); font-family:'Arial Narrow','Helvetica Neue',Arial,sans-serif; line-height:1.55;}
   a{color:inherit; text-decoration:none;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--red); outline-offset:3px; border-radius:2px;}
   .wrap{max-width:1140px; margin:0 auto; padding:0 36px;}
   .mono{font-family:'Courier New',monospace;}
+
+  .skip-link{position:absolute; left:-999px; top:auto; background:var(--red); color:var(--paper); padding:12px 20px; z-index:100; font-size:13px;}
+  .skip-link:focus{left:16px; top:16px;}
 
   nav{position:sticky; top:0; z-index:50; background:rgba(15,14,13,0.95); border-bottom:1px solid var(--line);}
   .nav-row{display:flex; justify-content:space-between; align-items:center; padding:20px 36px;}
@@ -61,8 +97,11 @@
   .reveal.in-view{ opacity:1; transform:translateY(0); }
 
   @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
     .machine-body, .machine-needle{ animation:none; }
     .reveal{ opacity:1 !important; transform:none !important; transition:none; }
+    .flash-item{ transition:none !important; }
+    .flash-item:hover{ transform:inherit; }
   }
 
   @media(max-width:900px){
@@ -152,9 +191,17 @@
   @media(max-width:520px){
     .flash-wall{grid-template-columns:1fr;}
   }
+
+  @media(max-width:380px){
+    .wrap{padding:0 20px;}
+    h1{font-size:clamp(2.1rem,9vw,3rem);}
+    h2{font-size:26px;}
+  }
 </style>
 </head>
 <body>
+
+<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
 <nav>
   <div class="nav-row wrap" style="padding-left:0; padding-right:0;">
@@ -165,11 +212,11 @@
       <a href="#agendar">Agendar</a>
       <a href="#contato">Estúdio</a>
     </div>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
   </div>
 </nav>
 
-<header class="hero">
+<header class="hero" id="conteudo">
   <div class="tattoo-machine">
     <svg viewBox="0 0 100 100">
       <g class="machine-body">
@@ -181,7 +228,7 @@
       </g>
     </svg>
   </div>
-  <img src="https://images.pexels.com/photos/19312615/pexels-photo-19312615.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Tatuador trabalhando em desenho detalhado">
+  <img src="https://images.pexels.com/photos/19312615/pexels-photo-19312615.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Tatuador trabalhando em desenho detalhado" width="1400" height="933" fetchpriority="high">
   <div class="hero-content wrap" style="padding-left:0; padding-right:0;">
     <div class="eyebrow">Fine line, blackwork & autoral</div>
     <h1>Traço fino,<br>decisão <span>definitiva</span>.</h1>
@@ -202,12 +249,12 @@
     <p>Uma amostra dos últimos meses — fine line, blackwork e autorais.</p>
   </div>
   <div class="flash-wall">
-    <div class="flash-item reveal"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/325152/pexels-photo-325152.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuagem blackwork no braço"></div><div class="cap">BLACKWORK · BRAÇO</div></div>
-    <div class="flash-item reveal" style="transition-delay:.05s"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/6593513/pexels-photo-6593513.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuagem recente em cicatrização"></div><div class="cap">FINE LINE · ANTEBRAÇO</div></div>
-    <div class="flash-item reveal" style="transition-delay:.1s"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/3214681/pexels-photo-3214681.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuagem floral com serpente"></div><div class="cap">AUTORAL · FLORAL</div></div>
-    <div class="flash-item reveal"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/2928342/pexels-photo-2928342.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Sessão de tatuagem em andamento"></div><div class="cap">SESSÃO · EM PROGRESSO</div></div>
-    <div class="flash-item reveal" style="transition-delay:.05s"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/28991534/pexels-photo-28991534.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Detalhe de tatuagem autoral"></div><div class="cap">AUTORAL · DETALHE</div></div>
-    <div class="flash-item reveal" style="transition-delay:.1s"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/7005667/pexels-photo-7005667.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuador finalizando trabalho"></div><div class="cap">FINALIZAÇÃO</div></div>
+    <div class="flash-item reveal"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/325152/pexels-photo-325152.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuagem blackwork no braço" width="500" height="500" loading="lazy"></div><div class="cap">BLACKWORK · BRAÇO</div></div>
+    <div class="flash-item reveal" style="transition-delay:.05s"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/6593513/pexels-photo-6593513.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuagem recente em cicatrização" width="500" height="500" loading="lazy"></div><div class="cap">FINE LINE · ANTEBRAÇO</div></div>
+    <div class="flash-item reveal" style="transition-delay:.1s"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/3214681/pexels-photo-3214681.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuagem floral com serpente" width="500" height="500" loading="lazy"></div><div class="cap">AUTORAL · FLORAL</div></div>
+    <div class="flash-item reveal"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/2928342/pexels-photo-2928342.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Sessão de tatuagem em andamento" width="500" height="500" loading="lazy"></div><div class="cap">SESSÃO · EM PROGRESSO</div></div>
+    <div class="flash-item reveal" style="transition-delay:.05s"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/28991534/pexels-photo-28991534.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Detalhe de tatuagem autoral" width="500" height="500" loading="lazy"></div><div class="cap">AUTORAL · DETALHE</div></div>
+    <div class="flash-item reveal" style="transition-delay:.1s"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/7005667/pexels-photo-7005667.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuador finalizando trabalho" width="500" height="500" loading="lazy"></div><div class="cap">FINALIZAÇÃO</div></div>
   </div>
 </section>
 
@@ -256,12 +303,12 @@
     <div>
       <div class="tag" style="margin-bottom:14px;">Visite o estúdio</div>
       <h2 style="margin-bottom:24px;">Aberto de terça a sábado</h2>
-      <a href="#" class="btn btn-solid">Chamar no WhatsApp</a>
+      <a href="https://wa.me/5521985553311" class="btn btn-solid" target="_blank" rel="noopener">Chamar no WhatsApp</a>
     </div>
     <div class="contact-info">
       <div><span>Endereço</span>Rua da Agulha, 88 — Centro</div>
       <div><span>Horário</span>Terça a sábado, 12h às 20h</div>
-      <div><span>Telefone</span>(21) 98555-3311</div>
+      <div><span>Telefone</span><a href="tel:+5521985553311">(21) 98555-3311</a></div>
     </div>
   </div>
 </section>
@@ -276,9 +323,15 @@
 <script>
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
-  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  });
   navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => navLinks.classList.remove('open'));
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
   });
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
