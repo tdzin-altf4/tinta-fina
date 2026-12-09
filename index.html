@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <!-- ✏️ TROQUE: título e descrição que aparecem no Google e no WhatsApp ao compartilhar o link -->
 <title>Tinta Fina | Estúdio de Tatuagem em Manaus</title>
 <meta name="description" content="Tinta Fina: estúdio de tatuagem em Manaus especializado em fine line, blackwork e flash autoral. Orçamento pelo WhatsApp.">
@@ -297,8 +298,7 @@ footer .wrap{display:grid;gap:10px}
         <a class="btn btn-linha" data-maps href="#">Abrir no mapa</a>
         <ul class="contatos">
           <li><span>whatsapp</span><a data-wa href="#">mandar ideia</a></li>
-          <li><span>telefone</span><a data-tel href="#">(92) 90000-0000</a></li>
-          <li><span>instagram</span><a data-insta href="#">@tintafina</a></li>
+          <li><span>telefone</span><a data-tel href="#">(92) 99368-0460</a></li>
         </ul>
         <ul class="regras" aria-label="Regras do estúdio">
           <li>Somente maiores de 18 anos, com documento</li>
@@ -331,10 +331,9 @@ var CONFIG = {
   nome: "Tinta Fina",
   ramo: "estúdio de tatuagem",           // usado na mensagem para a FIL Tech
   chamada: "Fine line, blackwork e flash autoral. Material descartável, estúdio licenciado e desenho exclusivo pra você.",
-  whatsapp: "5592900000000",             // só números: 55 + DDD + número
-  telefoneExibicao: "(92) 90000-0000",   // como o número aparece escrito
+  whatsapp: "5592993680460",             // só números: 55 + DDD + número
+  telefoneExibicao: "(92) 99368-0460",   // como o número aparece escrito
   mensagemWhatsapp: "Olá! Vim pelo site e quero um orçamento de tatuagem. Minha ideia é:",
-  instagram: "@tintafina",
   endereco: "Rua Henrique Martins, 88",
   bairro: "Centro",
   cidade: "Manaus - AM",
@@ -393,11 +392,6 @@ var FIL_WHATSAPP = "5592993680460";
   $$('[data-tel]').forEach(function (a) {
     a.href = 'tel:+' + digitos(C.whatsapp);
     a.textContent = C.telefoneExibicao;
-  });
-  $$('[data-insta]').forEach(function (a) {
-    a.href = 'https://www.instagram.com/' + C.instagram.replace('@', '') + '/';
-    a.textContent = C.instagram;
-    a.target = '_blank'; a.rel = 'noopener';
   });
   $$('[data-maps]').forEach(function (a) {
     a.href = 'https://www.google.com/maps/search/?api=1&query=' +
