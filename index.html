@@ -2,356 +2,482 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tinta Fina — Estúdio de Tatuagem</title>
-<meta name="description" content="Tinta Fina — estúdio de tatuagem especializado em fine line, blackwork e trabalhos autorais.">
-<link rel="canonical" href="https://tdzin-altf4.github.io/tinta-fina/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F0E0D'/%3E%3Cpath d='M22 6 12 16l2 2 10-10z' fill='%23F2EEE6'/%3E%3Cpath d='M12 16l-4 8 8-4z' fill='%23B31F2E'/%3E%3C/svg%3E">
-
-<meta property="og:title" content="Tinta Fina — Estúdio de Tatuagem">
-<meta property="og:description" content="Estúdio de tatuagem especializado em fine line, blackwork e trabalhos autorais.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ✏️ TROQUE: título e descrição que aparecem no Google e no WhatsApp ao compartilhar o link -->
+<title>Tinta Fina | Estúdio de Tatuagem em Manaus</title>
+<meta name="description" content="Tinta Fina: estúdio de tatuagem em Manaus especializado em fine line, blackwork e flash autoral. Orçamento pelo WhatsApp.">
+<meta name="theme-color" content="#0F0E0D">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://tdzin-altf4.github.io/tinta-fina/">
-<meta property="og:image" content="https://images.pexels.com/photos/19312615/pexels-photo-19312615.jpeg?auto=compress&cs=tinysrgb&w=1200">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tinta Fina — Estúdio de Tatuagem">
-<meta name="twitter:description" content="Estúdio de tatuagem especializado em fine line, blackwork e trabalhos autorais.">
-<meta name="twitter:image" content="https://images.pexels.com/photos/19312615/pexels-photo-19312615.jpeg?auto=compress&cs=tinysrgb&w=1200">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Tinta Fina",
-  "description": "Estúdio de tatuagem especializado em fine line, blackwork e trabalhos autorais.",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Rua da Agulha, 88 — Centro"
-  },
-  "telephone": "+5521985553311",
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-    "opens": "12:00",
-    "closes": "20:00"
-  }
-}
-</script>
+<meta property="og:title" content="Tinta Fina | Estúdio de Tatuagem em Manaus">
+<meta property="og:description" content="Fine line, blackwork e flash autoral. Peça seu orçamento pelo WhatsApp.">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F0E0D'/%3E%3Cpath d='M22 6 12 16l2 2 10-10z' fill='%23F2EEE6'/%3E%3Cpath d='M12 16l-4 8 8-4z' fill='%23D0283A'/%3E%3C/svg%3E">
 <style>
-  :root{
-    --black:#0F0E0D;
-    --black-2:#1A1816;
-    --paper:#F2EEE6;
-    --red:#B31F2E;
-    --red-deep:#7F1520;
-    --gray:#8C877D;
-    --line:#332F2A;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{background:var(--black); color:var(--paper); font-family:'Arial Narrow','Helvetica Neue',Arial,sans-serif; line-height:1.55;}
-  a{color:inherit; text-decoration:none;}
-  a:focus-visible, button:focus-visible{outline:2px solid var(--red); outline-offset:3px; border-radius:2px;}
-  .wrap{max-width:1140px; margin:0 auto; padding:0 36px;}
-  .mono{font-family:'Courier New',monospace;}
+/* =====================================================================
+   ✏️ CORES E FONTES — troque aqui e o site inteiro muda junto
+   ===================================================================== */
+:root{
+  --fundo:#0F0E0D;        /* fundo principal (preto tinta) */
+  --fundo-2:#1A1816;      /* faixas e cartões */
+  --papel:#F2EEE6;        /* cor do "papel" da galeria */
+  --texto:#F2EEE6;        /* texto principal */
+  --texto-suave:#A9A398;  /* textos secundários */
+  --destaque:#E0303F;     /* vermelho de destaque */
+  --tinta:#141210;        /* traço dos desenhos */
+  --linha:#35302A;        /* bordas */
+  --whats:#1A7A4A;        /* botão de WhatsApp */
+  --fonte-titulo:'Arial Narrow','Roboto Condensed','Helvetica Neue',Impact,sans-serif;
+  --fonte-texto:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --fonte-mono:'Courier New',ui-monospace,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--fundo);color:var(--texto);font:400 1rem/1.6 var(--fonte-texto);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--destaque);outline-offset:3px}
+.pular{position:absolute;left:-999px;top:8px;background:var(--destaque);color:#fff;padding:10px 16px;z-index:99}
+.pular:focus{left:8px}
+.wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--fonte-titulo);font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,9vw,3.6rem);margin-bottom:14px}
+.rotulo{font-family:var(--fonte-mono);font-size:.8rem;color:var(--destaque);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:12px}
+.rotulo::before{content:"// "}
+section{padding:72px 0;border-top:1px solid var(--linha)}
+.intro-sec{max-width:560px;color:var(--texto-suave);margin-bottom:32px}
 
-  .skip-link{position:absolute; left:-999px; top:auto; background:var(--red); color:var(--paper); padding:12px 20px; z-index:100; font-size:13px;}
-  .skip-link:focus{left:16px; top:16px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 24px;font-weight:700;text-decoration:none;text-transform:uppercase;letter-spacing:.06em;font-size:.92rem;transition:transform .2s,background .2s}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-whats{background:var(--whats);color:#fff}
+.btn-whats:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--destaque)}
+.btn-linha{border:2px solid var(--texto);color:var(--texto)}
+.btn-linha:hover{background:var(--texto);color:var(--fundo)}
 
-  nav{position:sticky; top:0; z-index:50; background:rgba(15,14,13,0.95); border-bottom:1px solid var(--line);}
-  .nav-row{display:flex; justify-content:space-between; align-items:center; padding:20px 36px;}
-  .brand{font-size:19px; font-weight:900; letter-spacing:2px; text-transform:uppercase; display:flex; align-items:center; gap:10px;}
-  .brand .drop{width:10px; height:14px; border-radius:50% 50% 50% 0; background:var(--red); transform:rotate(45deg);}
-  .nav-links{display:flex; gap:0;}
-  .nav-links a{font-size:12px; letter-spacing:1.5px; text-transform:uppercase; padding:0 20px; font-weight:700; border-left:1px solid var(--line); color:var(--gray);}
-  .nav-links a:hover{color:var(--red);}
-  .menu-toggle{display:none; background:none; border:none; font-size:22px; color:var(--paper); cursor:pointer;}
+.topo{position:sticky;top:0;z-index:20;background:rgba(15,14,13,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.marca{font-family:var(--fonte-titulo);font-weight:700;font-size:1.5rem;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:8px}
+.marca b{color:var(--destaque)}
+.topo nav{display:none}
+.topo nav a{text-decoration:none;display:inline-block;padding:10px 0;font-family:var(--fonte-mono);font-size:.85rem;margin-left:24px;color:var(--texto-suave)}
+.topo nav a:hover{color:var(--texto)}
+.topo .btn{min-height:42px;padding:8px 14px;font-size:.8rem}
 
-  /* HERO — full-bleed photo with poster typography */
-  .hero{position:relative; height:80vh; min-height:520px; overflow:hidden; border-bottom:4px solid var(--red);}
+.hero{padding:44px 0 64px;border-top:0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+.selo{display:inline-flex;align-items:center;gap:8px;font-family:var(--fonte-mono);font-size:.8rem;border:1px solid currentColor;padding:5px 12px;margin-bottom:22px}
+.selo::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.selo.aberto{color:#6FD69A}.selo.fechado{color:#FF8A8A}
+.hero h1{font-size:clamp(3rem,15vw,6.4rem);margin-bottom:20px}
+.hero h1 span{color:var(--destaque);display:block}
+.hero p{font-size:1.1rem;color:var(--texto-suave);max-width:440px;margin-bottom:28px}
+.hero-acoes{display:flex;flex-wrap:wrap;gap:12px}
+.hero-arte{max-width:400px;width:calc(100% - 12px);margin:0 auto;background:var(--papel);padding:18px;transform:rotate(2deg);box-shadow:10px 10px 0 var(--destaque)}
+.traco{stroke-dasharray:1200;stroke-dashoffset:1200;animation:desenha 3.2s ease forwards}
+.traco.t2{animation-delay:.6s}.traco.t3{animation-delay:1.2s}
+@keyframes desenha{to{stroke-dashoffset:0}}
+.hero-arte p{font-family:var(--fonte-mono);color:var(--tinta);font-size:.75rem;margin:10px 0 0;text-transform:uppercase}
 
-  /* Máquina de tatuagem vibrando — buzz contínuo */
-  .tattoo-machine{
-    position:absolute; top:26px; right:6vw; width:110px; height:110px; z-index:3; opacity:0.92;
-  }
-  .tattoo-machine svg{width:100%; height:100%;}
-  .machine-body{ animation:machine-buzz 0.12s linear infinite; transform-origin:center; }
-  .machine-needle{ animation:needle-jab 0.12s linear infinite; }
-  @keyframes machine-buzz{
-    0%{ transform:translate(0,0) rotate(0deg); }
-    25%{ transform:translate(0.6px,-0.4px) rotate(0.6deg); }
-    50%{ transform:translate(-0.5px,0.5px) rotate(-0.5deg); }
-    75%{ transform:translate(0.4px,0.4px) rotate(0.4deg); }
-    100%{ transform:translate(0,0) rotate(0deg); }
-  }
-  @keyframes needle-jab{
-    0%,100%{ transform:translateY(0); }
-    50%{ transform:translateY(3px); }
-  }
+#lista-servicos{list-style:none;display:grid;gap:0;border-top:2px solid var(--texto)}
+.servico{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:20px 0;border-bottom:1px dashed var(--linha)}
+.servico div{flex:1 1 180px}
+.servico h3{font-size:1.5rem;margin-bottom:6px}
+.servico p{font-size:.93rem;color:var(--texto-suave)}
+.preco{font-family:var(--fonte-mono);font-size:1rem;color:#FF6B76;white-space:nowrap}
+.obs{font-family:var(--fonte-mono);font-size:.8rem;color:var(--texto-suave);margin-top:18px}
 
-  /* Reveal suave ao rolar (sem blur) */
-  .reveal{
-    opacity:0; transform:translateY(26px);
-    transition:opacity .7s ease, transform .7s ease;
-  }
-  .reveal.in-view{ opacity:1; transform:translateY(0); }
+.galeria{background:var(--fundo-2)}
+.flash{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.flash figure{background:var(--papel);position:relative;transition:transform .25s}
+.flash figure:hover{transform:rotate(-1.5deg) scale(1.02)}
+.flash svg{width:100%;height:auto}
+.flash figcaption{position:absolute;left:10px;right:10px;bottom:8px;display:flex;justify-content:space-between;gap:6px;font-family:var(--fonte-mono);font-size:.72rem;color:var(--tinta);text-transform:uppercase}
+.flash figcaption b{color:#9E1B28}
 
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    .machine-body, .machine-needle{ animation:none; }
-    .reveal{ opacity:1 !important; transform:none !important; transition:none; }
-    .flash-item{ transition:none !important; }
-    .flash-item:hover{ transform:inherit; }
-  }
+.horarios .grid{display:grid;gap:32px}
+.horarios p{color:var(--texto-suave)}
+table{width:100%;border-collapse:collapse;font-family:var(--fonte-mono)}
+th,td{padding:14px 2px;border-bottom:1px dashed var(--linha);text-align:left;font-weight:400}
+td{text-align:right}
+tr.hoje th,tr.hoje td{color:#FF6B76;font-weight:700}
 
-  @media(max-width:900px){
-    .tattoo-machine{ width:76px; height:76px; top:16px; right:5vw; }
-  }
-  .hero img{width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(100%) contrast(1.15) brightness(0.55);}
-  .hero-content{position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:0 6vw 60px;}
-  .eyebrow{font-size:12.5px; letter-spacing:3px; text-transform:uppercase; color:var(--red); font-weight:700; margin-bottom:20px;}
-  h1{font-size:clamp(2.6rem,7vw,5rem); font-weight:900; line-height:0.95; letter-spacing:-1.5px; text-transform:uppercase; margin-bottom:24px; max-width:800px;}
-  h1 span{color:var(--red);}
-  .hero-content p{max-width:460px; color:#D8D3C8; font-size:15.5px; margin-bottom:30px;}
-  .cta-row{display:flex; gap:16px;}
-  .btn{font-size:12px; letter-spacing:1.2px; text-transform:uppercase; font-weight:700; padding:15px 28px; display:inline-block; transition:all .2s ease;}
-  .btn-solid{background:var(--red); color:var(--paper);}
-  .btn-solid:hover{background:var(--red-deep);}
-  .btn-line{border:2px solid var(--paper); color:var(--paper);}
-  .btn-line:hover{background:var(--paper); color:var(--black);}
+.local .grid{display:grid;gap:24px}
+.mapa{border:2px solid var(--texto)}
+.cartao{border:2px solid var(--texto);padding:24px;position:relative}
+.cartao h3{font-size:1.8rem;margin-bottom:8px}
+.cartao address{font-style:normal;color:var(--texto-suave);margin-bottom:18px}
+.contatos{list-style:none;display:grid;gap:10px;margin-top:22px;font-family:var(--fonte-mono);font-size:.9rem}
+.contatos li{display:flex;justify-content:space-between;gap:12px;border-top:1px dashed var(--linha);padding-top:10px}
+.contatos span{color:var(--texto-suave)}
+.contatos a{display:inline-block;padding:8px 0;color:var(--texto);font-weight:700}
+.regras{list-style:none;display:grid;gap:8px;margin-top:20px;font-size:.92rem;color:var(--texto-suave)}
+.regras li::before{content:"✕ ";color:var(--destaque);font-weight:700}
 
-  section{padding:80px 0;}
-  .section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:52px; gap:24px; flex-wrap:wrap;}
-  .section-head .tag{font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--red); font-weight:700; margin-bottom:12px;}
-  h2{font-size:32px; font-weight:900; text-transform:uppercase; letter-spacing:-0.5px; max-width:520px;}
-  .section-head p{max-width:320px; color:var(--gray); font-size:14px;}
+footer{border-top:1px solid var(--linha);padding:28px 0 100px;font-family:var(--fonte-mono);font-size:.8rem;color:var(--texto-suave)}
+footer .wrap{display:grid;gap:10px}
+.demo{border:1px dashed var(--texto-suave);padding:14px 16px;color:var(--texto)}
+.demo a{display:inline-block;padding:6px 0;font-weight:700;color:#FF6B76}
 
-  /* PORTFOLIO — pinned flash sheet wall */
-  .flash-wall{display:grid; grid-template-columns:repeat(3,1fr); gap:50px 36px; padding-top:10px;}
-  .flash-item{position:relative; background:var(--paper); padding:14px 14px 40px; box-shadow:0 15px 30px rgba(0,0,0,0.4);}
-  .flash-item:nth-child(3n+1){transform:rotate(-3deg);}
-  .flash-item:nth-child(3n+2){transform:rotate(2deg);}
-  .flash-item:nth-child(3n){transform:rotate(-1.5deg);}
-  .flash-item:hover{transform:rotate(0deg) scale(1.03); transition:transform .25s ease; z-index:2;}
-  .flash-item .tape{
-    position:absolute; top:-10px; left:50%; width:60px; height:22px; transform:translateX(-50%) rotate(-2deg);
-    background:rgba(242,238,230,0.55); border:1px solid rgba(0,0,0,0.08);
-  }
-  .flash-photo{aspect-ratio:1/1; overflow:hidden;}
-  .flash-photo img{width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(20%);}
-  .flash-item .cap{position:absolute; bottom:12px; left:14px; right:14px; color:var(--black); font-family:'Courier New',monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:0.5px;}
+.flutuante{position:fixed;right:16px;bottom:16px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--whats);color:#fff;display:grid;place-items:center;box-shadow:4px 4px 0 var(--destaque)}
+.flutuante svg{width:30px;height:30px}
 
-  /* CUIDADOS — simple checklist */
-  .care{background:var(--black-2);}
-  .care-list{display:grid; grid-template-columns:repeat(3,1fr); gap:36px;}
-  .care-item .num{font-family:'Courier New',monospace; font-size:13px; color:var(--red); margin-bottom:14px;}
-  .care-item h3{font-size:17px; font-weight:700; margin-bottom:10px;}
-  .care-item p{font-size:13.5px; color:var(--gray);}
+.js-reveal .revelar{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.js-reveal .revelar.visivel{opacity:1;transform:none}
 
-  /* BAND quote */
-  .band{padding:100px 0; text-align:center; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
-  .band blockquote{font-size:28px; font-weight:900; line-height:1.35; max-width:720px; margin:0 auto; text-transform:uppercase; letter-spacing:-0.5px;}
-  .band cite{display:block; margin-top:22px; font-size:13px; color:var(--gray); text-transform:none; font-weight:400;}
-
-  /* AGENDAMENTO — stamped ticket */
-  .booking-ticket{
-    max-width:640px; margin:0 auto; display:grid; grid-template-columns:1fr auto;
-    background:var(--black-2); border:2px solid var(--red);
-  }
-  .ticket-main{padding:34px 30px;}
-  .ticket-main h3{font-size:22px; font-weight:900; text-transform:uppercase; margin-bottom:10px;}
-  .ticket-main p{color:var(--gray); font-size:14px; max-width:340px;}
-  .ticket-stub{border-left:2px dashed var(--red); padding:34px 28px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:14px;}
-  .ticket-stub .stamp{font-family:'Courier New',monospace; font-size:12px; color:var(--red); border:2px solid var(--red); padding:8px 14px; transform:rotate(-8deg); letter-spacing:1px;}
-
-  .contact-inner{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;}
-  .contact-info div{padding:16px 0; border-bottom:1px solid var(--line); font-size:14.5px;}
-  .contact-info span{display:block; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--gray); margin-bottom:5px; font-weight:700;}
-
-  footer{border-top:3px solid var(--red); padding:32px 0;}
-  .foot-row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; font-size:12px; color:var(--gray); font-family:'Courier New',monospace;}
-
-  @media(max-width:900px){
-    .nav-links{
-      display:none; position:fixed; top:64px; left:0; right:0; z-index:60;
-      flex-direction:column; align-items:center; gap:20px;
-      background:var(--black); border-bottom:1px solid var(--line); padding:26px 0;
-    }
-    .nav-links.open{display:flex;}
-    .nav-links a{border-left:none;}
-    .menu-toggle{display:block;}
-    .flash-wall{grid-template-columns:1fr 1fr; gap:40px 24px;}
-    .care-list{grid-template-columns:1fr;}
-    .band blockquote{font-size:22px;}
-    .booking-ticket{grid-template-columns:1fr;}
-    .ticket-stub{border-left:none; border-top:2px dashed var(--red);}
-    .contact-inner{grid-template-columns:1fr;}
-  }
-
-  @media(max-width:520px){
-    .flash-wall{grid-template-columns:1fr;}
-  }
-
-  @media(max-width:380px){
-    .wrap{padding:0 20px;}
-    h1{font-size:clamp(2.1rem,9vw,3rem);}
-    h2{font-size:26px;}
-  }
+@media (min-width:760px){
+  .topo nav{display:block}
+  .hero{padding:80px 0 96px}
+  .hero .wrap{grid-template-columns:1.2fr 1fr;align-items:center}
+  .flash{grid-template-columns:repeat(3,1fr);gap:18px}
+  .horarios .grid,.local .grid{grid-template-columns:1fr 1fr}
+  #lista-servicos{column-gap:40px;grid-template-columns:1fr 1fr}
+  section{padding:96px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.traco{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
-
-<nav>
-  <div class="nav-row wrap" style="padding-left:0; padding-right:0;">
-    <div class="brand"><span class="drop"></span>Tinta Fina</div>
-    <div class="nav-links" id="navLinks">
-      <a href="#portfolio">Portfólio</a>
-      <a href="#cuidados">Cuidados</a>
-      <a href="#agendar">Agendar</a>
-      <a href="#contato">Estúdio</a>
-    </div>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
-  </div>
-</nav>
-
-<header class="hero" id="conteudo">
-  <div class="tattoo-machine">
-    <svg viewBox="0 0 100 100">
-      <g class="machine-body">
-        <rect x="30" y="12" width="20" height="56" rx="5" fill="var(--red)" transform="rotate(18 40 40)"/>
-        <circle cx="40" cy="24" r="9" fill="var(--paper)" opacity="0.2" transform="rotate(18 40 40)"/>
-      </g>
-      <g class="machine-needle">
-        <line x1="48" y1="66" x2="54" y2="90" stroke="var(--paper)" stroke-width="2.5" stroke-linecap="round"/>
-      </g>
-    </svg>
-  </div>
-  <img src="https://images.pexels.com/photos/19312615/pexels-photo-19312615.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Tatuador trabalhando em desenho detalhado" width="1400" height="933" fetchpriority="high">
-  <div class="hero-content wrap" style="padding-left:0; padding-right:0;">
-    <div class="eyebrow">Fine line, blackwork & autoral</div>
-    <h1>Traço fino,<br>decisão <span>definitiva</span>.</h1>
-    <p>Cada tatuagem começa num desenho autoral, ajustado com você antes da agulha tocar a pele. Sem flash genérico, sem pressa.</p>
-    <div class="cta-row">
-      <a href="#portfolio" class="btn btn-solid">Ver portfólio</a>
-      <a href="#agendar" class="btn btn-line">Agendar sessão</a>
-    </div>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Tinta Fina, início"><span data-c="nome">Tinta Fina</span><b aria-hidden="true">✕</b></a>
+    <nav aria-label="Seções">
+      <a href="#servicos">Valores</a><a href="#galeria">Flash</a><a href="#horarios">Horários</a><a href="#local">Estúdio</a>
+    </nav>
+    <a class="btn btn-whats" data-wa href="#contato" aria-label="Pedir orçamento pelo WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+      Orçamento
+    </a>
   </div>
 </header>
 
-<section id="portfolio" class="wrap">
-  <div class="section-head">
-    <div>
-      <div class="tag">Trabalhos recentes</div>
-      <h2>Direto do mural do estúdio</h2>
-    </div>
-    <p>Uma amostra dos últimos meses — fine line, blackwork e autorais.</p>
-  </div>
-  <div class="flash-wall">
-    <div class="flash-item reveal"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/325152/pexels-photo-325152.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuagem blackwork no braço" width="500" height="500" loading="lazy"></div><div class="cap">BLACKWORK · BRAÇO</div></div>
-    <div class="flash-item reveal" style="transition-delay:.05s"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/6593513/pexels-photo-6593513.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuagem recente em cicatrização" width="500" height="500" loading="lazy"></div><div class="cap">FINE LINE · ANTEBRAÇO</div></div>
-    <div class="flash-item reveal" style="transition-delay:.1s"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/3214681/pexels-photo-3214681.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuagem floral com serpente" width="500" height="500" loading="lazy"></div><div class="cap">AUTORAL · FLORAL</div></div>
-    <div class="flash-item reveal"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/2928342/pexels-photo-2928342.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Sessão de tatuagem em andamento" width="500" height="500" loading="lazy"></div><div class="cap">SESSÃO · EM PROGRESSO</div></div>
-    <div class="flash-item reveal" style="transition-delay:.05s"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/28991534/pexels-photo-28991534.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Detalhe de tatuagem autoral" width="500" height="500" loading="lazy"></div><div class="cap">AUTORAL · DETALHE</div></div>
-    <div class="flash-item reveal" style="transition-delay:.1s"><div class="tape"></div><div class="flash-photo"><img src="https://images.pexels.com/photos/7005667/pexels-photo-7005667.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Tatuador finalizando trabalho" width="500" height="500" loading="lazy"></div><div class="cap">FINALIZAÇÃO</div></div>
-  </div>
-</section>
-
-<section id="cuidados" class="care">
+<main id="conteudo">
+<section class="hero" id="inicio">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        <div class="tag">Depois da sessão</div>
-        <h2>Cicatrização sem enrolação</h2>
+    <div>
+      <span class="selo" data-status aria-live="polite">Horário de atendimento</span>
+      <h1>Traço fino, decisão <span>definitiva.</span></h1>
+      <p data-c="chamada">Fine line, blackwork e flash autoral. Material descartável, estúdio licenciado e desenho exclusivo pra você.</p>
+      <div class="hero-acoes">
+        <a class="btn btn-whats" data-wa href="#contato">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+          Pedir orçamento
+        </a>
+        <a class="btn btn-linha" href="#galeria">Ver flash</a>
       </div>
     </div>
-    <div class="care-list">
-      <div class="care-item reveal"><div class="num mono">01</div><h3>Primeiras 24h</h3><p>Mantenha o filme de proteção, sem molhar direto ou expor ao sol.</p></div>
-      <div class="care-item reveal" style="transition-delay:.08s"><div class="num mono">02</div><h3>Higiene diária</h3><p>Lave com sabão neutro, seque com toques leves, sem esfregar.</p></div>
-      <div class="care-item reveal" style="transition-delay:.16s"><div class="num mono">03</div><h3>Hidratação</h3><p>Pomada específica 2x ao dia até a pele parar de descamar.</p></div>
+    <div class="hero-arte" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <g fill="none" stroke="var(--tinta)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path class="traco" d="M150 20 L162 60 L158 200 L150 230 L142 200 L138 60 Z"/>
+          <path class="traco" d="M110 200 H190 M150 230 V262 M140 270 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0"/>
+          <path class="traco t2" d="M150 110 c-30 -10 -52 10 -46 34 c6 24 34 34 46 30 c12 4 40 -6 46 -30 c6 -24 -16 -44 -46 -34 M128 126 c10 -12 34 -12 44 0 M120 146 c16 16 44 16 60 0"/>
+          <path class="traco t3" d="M104 150 c-30 4 -46 26 -40 40 c20 -4 34 -14 44 -28 M196 150 c30 4 46 26 40 40 c-20 -4 -34 -14 -44 -28"/>
+        </g>
+        <path d="M150 20 L162 60 L150 66 L138 60 Z" fill="#B31F2E"/>
+      </svg>
+      <p>flash nº 07 · adaga e rosa</p>
     </div>
   </div>
 </section>
 
-<div class="band">
+<section id="servicos">
   <div class="wrap">
-    <blockquote class="reveal">"Tatuagem boa não se apressa no desenho nem na cicatrização."</blockquote>
-    <cite>— Renan Duarte, tatuador responsável</cite>
+    <span class="rotulo">valores</span>
+    <h2 class="revelar">Quanto custa</h2>
+    <p class="intro-sec revelar">O valor final depende do tamanho, do local do corpo e dos detalhes. Mande a ideia e uma foto do local no WhatsApp.</p>
+    <ul id="lista-servicos" class="revelar"></ul>
+    <p class="obs">* valores de exemplo · sinal de 30% para reservar a data</p>
   </div>
-</div>
+</section>
 
-<section id="agendar" class="wrap">
-  <div class="section-head" style="justify-content:center; text-align:center; display:block; margin-bottom:44px;">
-    <div class="tag">Reserve sua sessão</div>
-    <h2 style="margin:0 auto;">Consulta antes da agulha</h2>
-  </div>
-  <div class="booking-ticket reveal">
-    <div class="ticket-main">
-      <h3>Consulta de projeto</h3>
-      <p>30 minutos para alinhar referência, tamanho e posicionamento antes de fechar a data da sessão.</p>
-    </div>
-    <div class="ticket-stub">
-      <div class="stamp">SEM CUSTO</div>
-      <a href="#contato" class="btn btn-solid">Agendar</a>
+<section class="galeria" id="galeria">
+  <div class="wrap">
+    <span class="rotulo">flash disponível</span>
+    <h2 class="revelar">Direto do mural</h2>
+    <p class="intro-sec revelar">Desenhos autorais prontos para tatuar. Cada flash é feito uma vez só.</p>
+    <div class="flash revelar">
+      <figure>
+        <svg viewBox="0 0 200 220" role="img" aria-label="Desenho de andorinha em traço fino">
+          <g fill="none" stroke="var(--tinta)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M40 120 C70 80 110 70 150 80 C130 86 120 96 116 110 C140 110 160 120 172 140 C140 132 116 134 96 146 C80 156 62 156 40 120 Z"/>
+            <path d="M96 146 L70 190 M96 146 L104 196"/>
+            <circle cx="140" cy="86" r="2.5" fill="var(--tinta)"/>
+          </g>
+          <path d="M150 80 l14 -2 -12 8z" fill="#B31F2E"/>
+        </svg>
+        <figcaption><span>andorinha</span><b>R$ 280</b></figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 200 220" role="img" aria-label="Desenho de lua crescente com estrelas">
+          <g fill="none" stroke="var(--tinta)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M120 40 a70 70 0 1 0 0 140 a56 56 0 1 1 0 -140 z"/>
+            <path d="M150 60 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z M160 130 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z"/>
+          </g>
+          <circle cx="60" cy="110" r="4" fill="#B31F2E"/>
+        </svg>
+        <figcaption><span>lua e estrelas</span><b>R$ 220</b></figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 200 220" role="img" aria-label="Desenho de serpente">
+          <g fill="none" stroke="var(--tinta)" stroke-width="2.5" stroke-linecap="round">
+            <path d="M60 190 C140 180 150 150 100 140 C50 130 50 100 100 90 C150 80 150 50 110 40"/>
+            <path d="M68 196 C150 186 160 146 104 134 C58 124 62 104 104 96 C158 86 158 44 116 32" stroke-width="1.5" stroke-dasharray="3 4"/>
+            <path d="M110 40 c-16 -6 -26 4 -20 14 c6 8 22 4 20 -14 M90 46 l-12 -4 M90 46 l-10 6"/>
+          </g>
+          <circle cx="104" cy="40" r="2" fill="#B31F2E"/>
+        </svg>
+        <figcaption><span>serpente</span><b>R$ 450</b></figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 200 220" role="img" aria-label="Desenho de olho com raios">
+          <g fill="none" stroke="var(--tinta)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M40 110 Q100 50 160 110 Q100 170 40 110 Z"/>
+            <circle cx="100" cy="110" r="22"/>
+            <path d="M100 40 V60 M60 54 l10 16 M140 54 l-10 16 M100 160 V182 M70 166 l-8 14 M130 166 l8 14"/>
+          </g>
+          <circle cx="100" cy="110" r="10" fill="#B31F2E"/>
+        </svg>
+        <figcaption><span>olho que vê</span><b>R$ 260</b></figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 200 220" role="img" aria-label="Desenho de coração com faixa escrita sempre">
+          <g fill="none" stroke="var(--tinta)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M100 170 C40 130 40 70 76 64 C90 62 98 72 100 82 C102 72 110 62 124 64 C160 70 160 130 100 170 Z"/>
+            <path d="M40 116 H160 L150 126 L160 136 H40 L50 126 Z" fill="var(--papel)"/>
+          </g>
+          <text x="100" y="130" text-anchor="middle" font-family="Courier New,monospace" font-size="11" font-weight="700" fill="var(--tinta)">SEMPRE</text>
+          <path d="M84 84 q6 -8 14 -2" stroke="#B31F2E" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <figcaption><span>coração</span><b>R$ 240</b></figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 200 220" role="img" aria-label="Desenho de ramo botânico em traço fino">
+          <g fill="none" stroke="var(--tinta)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M100 196 C96 150 104 90 100 30"/>
+            <path d="M100 160 c-26 -4 -36 -20 -34 -34 c18 2 32 14 34 34 M100 130 c26 -4 36 -20 34 -34 c-18 2 -32 14 -34 34 M100 100 c-22 -4 -30 -18 -28 -30 c16 2 26 12 28 30 M100 72 c20 -4 26 -16 24 -26 c-14 2 -22 10 -24 26"/>
+          </g>
+          <circle cx="100" cy="28" r="5" fill="#B31F2E"/>
+        </svg>
+        <figcaption><span>ramo</span><b>R$ 200</b></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<section id="contato" class="wrap">
-  <div class="contact-inner">
-    <div>
-      <div class="tag" style="margin-bottom:14px;">Visite o estúdio</div>
-      <h2 style="margin-bottom:24px;">Aberto de terça a sábado</h2>
-      <a href="https://wa.me/5521985553311" class="btn btn-solid" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+<section class="horarios" id="horarios">
+  <div class="wrap grid">
+    <div class="revelar">
+      <span class="rotulo">horários</span>
+      <h2>Agulha com hora marcada</h2>
+      <p>Atendimento só com agendamento. Mande o orçamento pelo WhatsApp a qualquer hora; a resposta sai no horário do estúdio.</p>
+      <p style="margin-top:18px"><span class="selo" data-status aria-live="polite">Horário de atendimento</span></p>
     </div>
-    <div class="contact-info">
-      <div><span>Endereço</span>Rua da Agulha, 88 — Centro</div>
-      <div><span>Horário</span>Terça a sábado, 12h às 20h</div>
-      <div><span>Telefone</span><a href="tel:+5521985553311">(21) 98555-3311</a></div>
+    <table class="revelar" aria-label="Horário de funcionamento"><tbody id="tabela-horarios"></tbody></table>
+  </div>
+</section>
+
+<section class="local" id="local">
+  <div class="wrap">
+    <span class="rotulo">estúdio e contato</span>
+    <h2 class="revelar">Onde fica</h2>
+    <div class="grid" id="contato">
+      <div class="mapa revelar">
+        <svg viewBox="0 0 400 260" role="img" aria-label="Mapa ilustrativo com o estúdio marcado">
+          <rect width="400" height="260" fill="var(--fundo-2)"/>
+          <g stroke="var(--linha)" stroke-width="14"><path d="M0 70 H400 M0 200 H400 M120 0 V260 M300 0 V260"/></g>
+          <path d="M0 130 C140 110 240 170 400 140" stroke="var(--linha)" stroke-width="8" fill="none"/>
+          <g fill="none" stroke="var(--destaque)" stroke-width="4"><path d="M196 122 l16 16 M212 122 l-16 16"/><circle cx="204" cy="130" r="24" stroke-dasharray="6 6"/></g>
+          <text x="236" y="112" font-family="Courier New,monospace" font-size="14" fill="var(--texto)">VOCÊ CHEGOU</text>
+        </svg>
+      </div>
+      <div class="cartao revelar">
+        <h3 data-c="nome">Tinta Fina</h3>
+        <address><span data-c="endereco">Rua Henrique Martins, 88</span> · <span data-c="bairro">Centro</span><br><span data-c="cidade">Manaus - AM</span></address>
+        <a class="btn btn-linha" data-maps href="#">Abrir no mapa</a>
+        <ul class="contatos">
+          <li><span>whatsapp</span><a data-wa href="#">mandar ideia</a></li>
+          <li><span>telefone</span><a data-tel href="#">(92) 90000-0000</a></li>
+          <li><span>instagram</span><a data-insta href="#">@tintafina</a></li>
+        </ul>
+        <ul class="regras" aria-label="Regras do estúdio">
+          <li>Somente maiores de 18 anos, com documento</li>
+          <li>Venha alimentado e sem álcool</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
-  <div class="wrap foot-row">
-    <div>© 2026 TINTA FINA — ESTÚDIO DE TATUAGEM</div>
-    <div>MAIORES DE 18 ANOS, SEMPRE COM CONSULTA</div>
+  <div class="wrap">
+    <p>© <span data-ano>2026</span> <span data-c="nome">Tinta Fina</span>. Material 100% descartável.</p>
+    <!-- ✏️ Faixa de demonstração: apague este parágrafo quando o site for de um cliente -->
+    <p class="demo">Modelo de demonstração. Quer um site assim? <a data-fil href="#">Fale com a FIL Tech Softwares</a></p>
   </div>
 </footer>
 
+<a class="flutuante" data-wa href="#contato" aria-label="Conversar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+</a>
+
 <script>
-  const menuToggle = document.getElementById('menuToggle');
-  const navLinks = document.getElementById('navLinks');
-  menuToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-  });
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-    });
-  });
+/* =====================================================================
+   ✏️ DADOS DO NEGÓCIO — troque aqui para adaptar a um cliente
+   (texto entre aspas; mantenha as vírgulas no fim de cada linha)
+   ===================================================================== */
+var CONFIG = {
+  nome: "Tinta Fina",
+  ramo: "estúdio de tatuagem",           // usado na mensagem para a FIL Tech
+  chamada: "Fine line, blackwork e flash autoral. Material descartável, estúdio licenciado e desenho exclusivo pra você.",
+  whatsapp: "5592900000000",             // só números: 55 + DDD + número
+  telefoneExibicao: "(92) 90000-0000",   // como o número aparece escrito
+  mensagemWhatsapp: "Olá! Vim pelo site e quero um orçamento de tatuagem. Minha ideia é:",
+  instagram: "@tintafina",
+  endereco: "Rua Henrique Martins, 88",
+  bairro: "Centro",
+  cidade: "Manaus - AM",
+  fusoHorario: "America/Manaus",         // usado no selo "Aberto agora"
+  tipoSchema: "TattooParlor",            // tipo de negócio para o Google (schema.org)
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Horários: ["abre", "fecha"] no formato 24h, ou null = fechado
+  horarios: {
+    seg: null,
+    ter: ["11:00", "20:00"],
+    qua: ["11:00", "20:00"],
+    qui: ["11:00", "20:00"],
+    sex: ["11:00", "21:00"],
+    sab: ["10:00", "18:00"],
+    dom: null
+  },
 
-  // Elementos aparecem suavemente ao entrar na tela
-  const revealTargets = document.querySelectorAll('.reveal');
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    revealTargets.forEach(el => el.classList.add('in-view'));
-  } else {
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    revealTargets.forEach(el => revealObserver.observe(el));
-  }
+  // Serviços: adicione, remova ou edite os blocos { ... }
+  servicos: [
+    { nome: "Fine line pequena", descricao: "Até 5 cm. Traço único, letras e símbolos.", preco: "a partir de R$ 180" },
+    { nome: "Flash do mural", descricao: "Desenho autoral pronto, até 10 cm.", preco: "a partir de R$ 200" },
+    { nome: "Média autoral", descricao: "10 a 15 cm, desenho exclusivo.", preco: "a partir de R$ 450" },
+    { nome: "Sessão de blackwork", descricao: "Fechamentos e peças grandes, até 5 h.", preco: "R$ 900/sessão" },
+    { nome: "Cobertura", descricao: "Avaliação presencial antes do orçamento.", preco: "a partir de R$ 600" },
+    { nome: "Retoque", descricao: "Em até 60 dias, para trabalhos do estúdio.", preco: "grátis" }
+  ]
+};
+
+/* ✏️ WhatsApp da FIL Tech Softwares (link do rodapé). Só números: 55 + DDD + número */
+var FIL_WHATSAPP = "5592993680460";
 </script>
+<script>
+/* =====================================================================
+   DAQUI PARA BAIXO NÃO PRECISA MEXER: o código lê o CONFIG e monta a página.
+   ===================================================================== */
+(function () {
+  var C = CONFIG;
+  function $(s) { return document.querySelector(s); }
+  function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  function digitos(s) { return String(s).replace(/\D/g, ''); }
+  function linkWhats(numero, msg) {
+    return 'https://wa.me/' + digitos(numero) + (msg ? '?text=' + encodeURIComponent(msg) : '');
+  }
 
+  // Textos simples: qualquer elemento com data-c="chave" recebe CONFIG.chave
+  $$('[data-c]').forEach(function (el) {
+    var v = C[el.getAttribute('data-c')];
+    if (v != null) el.textContent = v;
+  });
+
+  // Links
+  $$('[data-wa]').forEach(function (a) {
+    a.href = linkWhats(C.whatsapp, C.mensagemWhatsapp);
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+  $$('[data-tel]').forEach(function (a) {
+    a.href = 'tel:+' + digitos(C.whatsapp);
+    a.textContent = C.telefoneExibicao;
+  });
+  $$('[data-insta]').forEach(function (a) {
+    a.href = 'https://www.instagram.com/' + C.instagram.replace('@', '') + '/';
+    a.textContent = C.instagram;
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+  $$('[data-maps]').forEach(function (a) {
+    a.href = 'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent(C.endereco + ', ' + C.bairro + ', ' + C.cidade);
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+  $$('[data-fil]').forEach(function (a) {
+    a.href = linkWhats(FIL_WHATSAPP, 'Olá! Vi o modelo de site de ' + C.ramo + ' e quero um site assim.');
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+
+  // Serviços e preços
+  var lista = $('#lista-servicos');
+  C.servicos.forEach(function (s) {
+    var li = document.createElement('li');
+    li.className = 'servico';
+    li.innerHTML = '<div><h3></h3><p></p></div><strong class="preco"></strong>';
+    li.querySelector('h3').textContent = s.nome;
+    li.querySelector('p').textContent = s.descricao;
+    li.querySelector('.preco').textContent = s.preco;
+    lista.appendChild(li);
+  });
+
+  // Horários + selo "aberto agora" (no fuso do CONFIG)
+  var chaves = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'];
+  var nomes = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+  var agora = new Date(new Date().toLocaleString('en-US', { timeZone: C.fusoHorario }));
+  var hoje = agora.getDay();
+  var minutos = agora.getHours() * 60 + agora.getMinutes();
+  function emMin(h) { var p = h.split(':'); return +p[0] * 60 + +p[1]; }
+  var tabela = $('#tabela-horarios');
+  [1, 2, 3, 4, 5, 6, 0].forEach(function (d) {
+    var h = C.horarios[chaves[d]];
+    var tr = document.createElement('tr');
+    if (d === hoje) { tr.className = 'hoje'; tr.setAttribute('aria-current', 'date'); }
+    tr.innerHTML = '<th scope="row"></th><td></td>';
+    tr.firstChild.textContent = nomes[d] + (d === hoje ? ' (hoje)' : '');
+    tr.lastChild.textContent = h ? h[0] + ' às ' + h[1] : 'Fechado';
+    tabela.appendChild(tr);
+  });
+  var hh = C.horarios[chaves[hoje]];
+  var aberto = !!hh && minutos >= emMin(hh[0]) && minutos < emMin(hh[1]);
+  $$('[data-status]').forEach(function (el) {
+    el.textContent = aberto ? 'Aberto agora' : 'Fechado agora';
+    el.classList.add(aberto ? 'aberto' : 'fechado');
+  });
+
+  // Dados estruturados para o Google (gerados do CONFIG)
+  var horasLD = [];
+  chaves.forEach(function (k, i) {
+    var h = C.horarios[k];
+    if (h) horasLD.push({ '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][i],
+      opens: h[0], closes: h[1] });
+  });
+  var ld = document.createElement('script');
+  ld.type = 'application/ld+json';
+  ld.textContent = JSON.stringify({
+    '@context': 'https://schema.org', '@type': C.tipoSchema, name: C.nome,
+    description: C.chamada, telephone: '+' + digitos(C.whatsapp), url: location.href,
+    address: { '@type': 'PostalAddress', streetAddress: C.endereco, addressLocality: C.cidade.split(' - ')[0],
+      addressRegion: C.cidade.split(' - ')[1] || '', addressCountry: 'BR' },
+    openingHoursSpecification: horasLD,
+    makesOffer: C.servicos.map(function (s) { return { '@type': 'Offer', name: s.nome, price: digitos(s.preco), priceCurrency: 'BRL' }; })
+  });
+  document.head.appendChild(ld);
+
+  // Ano no rodapé
+  $$('[data-ano]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  // Animação de entrada (desligada para quem prefere menos movimento)
+  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calmo && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-reveal');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visivel'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    $$('.revelar').forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
 </body>
 </html>
